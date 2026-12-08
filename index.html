@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATS Resume Scanner — Monochrome Edition</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Client-Side PDF & DOCX Parsing Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <span class="badge">CLIENT-SIDE • PRIVACY-FIRST</span>
+        <h1>ATS RESUME ANALYZER</h1>
+      </div>
+      <p class="subtitle">Upload your PDF or DOCX resume and compare it against any Job Description.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input Grid -->
+    <section class="input-grid">
+      <!-- Left: Resume Upload -->
+      <div class="card">
+        <div class="card-header">
+          <h2>01. UPLOAD RESUME</h2>
+          <span id="fileStatus" class="status-tag">NO FILE SELECTED</span>
+        </div>
+
+        <label for="resumeFile" class="dropzone" id="dropzone">
+          <input type="file" id="resumeFile" accept=".pdf,.docx,.txt" hidden />
+          <div class="dropzone-content">
+            <span class="upload-icon">[ ↑ ]</span>
+            <p class="drop-title">Click to upload or drag &amp; drop</p>
+            <p class="drop-hint">Supports .PDF, .DOCX, or .TXT (Max 5MB)</p>
+          </div>
+        </label>
+
+        <div class="extracted-box">
+          <div class="extracted-header">
+            <span>EXTRACTED PLAIN-TEXT PREVIEW</span>
+            <span id="wordCount">0 WORDS</span>
+          </div>
+          <textarea
+            id="resumeText"
+            placeholder="Uploaded resume text will appear here automatically—or paste your resume text directly..."
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Right: Job Description -->
+      <div class="card">
+        <div class="card-header">
+          <h2>02. JOB DESCRIPTION</h2>
+          <button type="button" id="sampleBtn" class="btn-outline-sm">LOAD SAMPLE JD</button>
+        </div>
+
+        <textarea
+          id="jdText"
+          class="jd-textarea"
+          placeholder="Paste the target Job Description (roles, responsibilities, required skills, qualifications) here..."
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <button type="button" id="analyzeBtn" class="btn-primary">RUN ATS DIAGNOSTIC SCAN</button>
+      <button type="button" id="resetBtn" class="btn-secondary">RESET ALL</button>
+    </div>
+
+    <!-- Results Dashboard (Hidden until scan runs) -->
+    <section id="resultsSection" class="results-section hidden">
+      <div class="results-header">
+        <h2>03. DIAGNOSTIC REPORT</h2>
+        <span id="verdictBadge" class="verdict-badge">READY</span>
+      </div>
+
+      <!-- Score Breakdown Cards -->
+      <div class="score-grid">
+        <div class="score-card main-score">
+          <span class="score-label">OVERALL ATS SCORE</span>
+          <div class="score-value" id="overallScore">0%</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallBar"></div>
+          </div>
+        </div>
+
+        <div class="score-card">
+          <span class="score-label">JD KEYWORD MATCH (60%)</span>
+          <div class="score-value" id="keywordScore">0%</div>
+          <p class="score-meta" id="keywordRatio">0 / 0 key terms matched</p>
+        </div>
+
+        <div class="score-card">
+          <span class="score-label">STRUCTURE &amp; PARSING (40%)</span>
+          <div class="score-value" id="structureScore">0%</div>
+          <p class="score-meta" id="structureMeta">0 / 6 checks passed</p>
+        </div>
+      </div>
+
+      <!-- ATS Structure & Hygiene Checklist -->
+      <div class="card checklist-card">
+        <h3>ATS PARSING &amp; HYGIENE CHECKLIST</h3>
+        <ul id="checklistContainer" class="checklist"></ul>
+      </div>
+
+      <!-- Keyword Gap Analysis -->
+      <div class="keywords-grid">
+        <div class="card">
+          <h3>MATCHED JD KEYWORDS (<span id="matchedCount">0</span>)</h3>
+          <p class="helper-text">Exact terms and multi-word skills found in both your resume and the JD.</p>
+          <div id="matchedKeywords" class="tag-cloud"></div>
+        </div>
+
+        <div class="card">
+          <h3>MISSING JD KEYWORDS (<span id="missingCount">0</span>)</h3>
+          <p class="helper-text">High-priority JD terms absent from your resume. Consider adding naturally.</p>
+          <div id="missingKeywords" class="tag-cloud"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>100% Client-Side Processing • Your resume never leaves your browser.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
